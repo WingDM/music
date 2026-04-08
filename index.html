@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameBreaker | Ludus' Final Boss Theme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@300;400;700&display=swap');
+
+        /* ADD YOUR CUSTOM FONT HERE */
+        @font-face {
+            font-family: 'MyCustomBossFont'; 
+            src: url('Pixel Times Bold.ttf') format('truetype'); /* Change this to your actual filename */
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            /* Applied the custom font as the primary font for the entire body */
+            font-family: 'MyCustomBossFont', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .boss-font {
+            font-family: 'MyCustomBossFont', 'Cinzel', serif;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+        }
+
+        .boss-gradient {
+            background: radial-gradient(circle at center, #050b1a 0%, #050505 100%);
+        }
+
+        /* Animated background pulse */
+        .pulse-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+            z-index: -1;
+            animation: pulse 8s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        .download-btn {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            /* Ensuring button text also uses the font specifically */
+            font-family: 'MyCustomBossFont', sans-serif;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            border-color: rgba(59, 130, 246, 0.5);
+            background-color: #1e3a8a;
+        }
+    </style>
+</head>
+<body class="boss-gradient min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="pulse-bg"></div>
+
+    <main class="max-w-2xl w-full text-center space-y-8">
+        <!-- Visual Header -->
+        <div class="space-y-2">
+            <p class="text-blue-500 tracking-[0.3em] uppercase text-sm font-bold opacity-80">Song that plays when Game and Player fight.</p>
+            <h1 class="boss-font text-5xl md:text-7xl glow-text text-white">GAMEBREAKER</h1>
+        </div>
+
+        <!-- Description -->
+        <div class="bg-white/5 backdrop-blur-md p-8 rounded-2xl border border-white/10 space-y-6">
+            <p class="text-lg text-gray-300 leading-relaxed">
+                The air glitches heavy. The sky fractures. Last chance, succumb to The Ludus's designed fate, or save everything. 
+                Everyone counts on you. This is the power of...The User, the Player of Games...or shall we say...GameBreaker?
+            </p>
+
+            <div class="flex flex-col items-center gap-4">
+                <!-- Audio Player Preview (Optional) -->
+                <div class="w-full bg-black/40 p-4 rounded-lg">
+                    <p class="text-xs text-gray-400 mb-2 uppercase tracking-widest">Preview Stream</p>
+                    <audio controls class="w-full h-8">
+                        <source src="GameBreaker.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+                <!-- DOWNLOAD BUTTON -->
+                <a href="GameBreaker.wav" 
+                   download="GameBreaker.wav" 
+                   class="download-btn inline-flex items-center gap-3 bg-blue-700 text-white px-10 py-4 rounded-full text-lg font-bold">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    Download .WAV
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer Footer -->
+        <footer class="pt-12 opacity-40 hover:opacity-100 transition-opacity">
+            <p class="text-sm">© 2026 Fraeddic</p>
+        </footer>
+    </main>
+
+    <script>
+        // Subtle Mouse parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            document.querySelector('.pulse-bg').style.transform = `translate(${moveX}px, ${moveY}px) scale(1.1)`;
+        });
+    </script>
+</body>
+</html>
